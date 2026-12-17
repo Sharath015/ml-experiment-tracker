@@ -494,6 +494,13 @@ textarea {
   gap: 0.4rem;
   justify-content: flex-end;
   white-space: nowrap;
+  min-width: 0;
+}
+
+.actions-cell .btn-small {
+  flex-shrink: 0;
+  padding: 0.32rem 0.6rem;
+  font-size: 0.78rem;
 }
 
 /* Loading & Empty States */
