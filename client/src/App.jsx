@@ -29,16 +29,17 @@ export default function App() {
   const [editingExperiment, setEditingExperiment] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('newest');
   const [bannerError, setBannerError] = useState('');
 
   // Load both the filtered experiment list and overall summary metrics
   const fetchDashboardData = useCallback(async () => {
     const [experimentsData, summaryData] = await Promise.all([
-      fetchExperiments({ status: statusFilter, search: searchTerm }),
+      fetchExperiments({ status: statusFilter, search: searchTerm, sortBy: sortBy }),
       fetchSummary(),
     ]);
     return { experimentsData, summaryData };
-  }, [statusFilter, searchTerm]);
+  }, [statusFilter, searchTerm, sortBy]);
 
   const refreshDashboard = useCallback(async () => {
     setLoading(true);
@@ -114,6 +115,11 @@ export default function App() {
     }
   };
 
+  const handleSortChange = (nextSortBy) => {
+    setSortBy(nextSortBy);
+    refreshDashboard();
+  };
+
   // Handle deleting an experiment after user confirmation
   const handleDelete = async (experiment) => {
     const confirmed = window.confirm(
@@ -184,8 +190,10 @@ export default function App() {
             loading={loading}
             searchTerm={searchTerm}
             statusFilter={statusFilter}
+            sortBy={sortBy}
             onSearchChange={setSearchTerm}
             onStatusFilterChange={setStatusFilter}
+            onSortChange={handleSortChange}
             onInlineStatusChange={handleInlineStatusChange}
             onEdit={handleSelectEdit}
             onDelete={handleDelete}

@@ -1,4 +1,9 @@
 const STATUS_OPTIONS = ['Baseline', 'Candidate', 'Production', 'Archived'];
+const SORT_OPTIONS = {
+  newest: 'Newest First',
+  accuracy_desc: 'Accuracy: High → Low',
+  f1_desc: 'F1 Score: High → Low',
+};
 
 /**
  * Format a numeric metric (0-1) into a readable string such as "0.892 (89.2%)".
@@ -31,6 +36,7 @@ export default function ExperimentTable({
   loading,
   searchTerm,
   statusFilter,
+  sortBy,
   onSearchChange,
   onStatusFilterChange,
   onInlineStatusChange,
@@ -38,6 +44,7 @@ export default function ExperimentTable({
   onDelete,
   editingId,
   updatingId,
+  onSortChange,
 }) {
   const hasFilters = Boolean(searchTerm.trim()) || statusFilter !== 'All';
 
@@ -72,6 +79,19 @@ export default function ExperimentTable({
             {STATUS_OPTIONS.map((status) => (
               <option key={status} value={status}>
                 {status}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Sort experiments"
+            value={sortBy}
+            onChange={(event) => onSortChange(event.target.value)}
+            className="filter-select"
+          >
+            {Object.keys(SORT_OPTIONS).map((value) => (
+              <option key={value} value={value}>
+                {SORT_OPTIONS[value]}
               </option>
             ))}
           </select>

@@ -27,7 +27,7 @@ async function request(endpoint, options = {}) {
 /**
  * Fetch all experiments with optional status and search query parameters.
  */
-export function fetchExperiments({ status = '', search = '' } = {}) {
+export function fetchExperiments({ status = '', search = '', sortBy = '' } = {}) {
   const params = new URLSearchParams();
 
   if (status && status !== 'All') {
@@ -36,6 +36,10 @@ export function fetchExperiments({ status = '', search = '' } = {}) {
 
   if (search.trim()) {
     params.set('search', search.trim());
+  }
+
+  if (sortBy) {
+    params.set('sort', sortBy);
   }
 
   const queryString = params.toString();
