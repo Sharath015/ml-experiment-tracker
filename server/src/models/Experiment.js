@@ -10,16 +10,31 @@ const experimentSchema = new mongoose.Schema(
       required: [true, 'Experiment name is required'],
       trim: true,
       maxlength: [100, 'Experiment name cannot exceed 100 characters'],
+      minlength: 1,
+      validate: {
+        validator: (value) => value.trim().length > 0,
+        message: 'Experiment name cannot be whitespace-only',
+      },
     },
     modelName: {
       type: String,
       required: [true, 'Model name is required'],
       trim: true,
+      minlength: 1,
+      validate: {
+        validator: (value) => value.trim().length > 0,
+        message: 'Model name cannot be whitespace-only',
+      },
     },
     dataset: {
       type: String,
       required: [true, 'Dataset name is required'],
       trim: true,
+      minlength: 1,
+      validate: {
+        validator: (value) => value.trim().length > 0,
+        message: 'Dataset name cannot be whitespace-only',
+      },
     },
     hyperparameters: {
       type: String,
@@ -31,12 +46,20 @@ const experimentSchema = new mongoose.Schema(
       required: [true, 'Accuracy is required'],
       min: [0, 'Accuracy must be between 0 and 1'],
       max: [1, 'Accuracy must be between 0 and 1'],
+      validate: {
+        validator: (value) => Number.isFinite(value),
+        message: 'Accuracy must be a valid finite number',
+      },
     },
     f1Score: {
       type: Number,
       default: null,
       min: [0, 'F1 score must be between 0 and 1'],
       max: [1, 'F1 score must be between 0 and 1'],
+      validate: {
+        validator: (value) => value === null || Number.isFinite(value),
+        message: 'F1 score must be a valid finite number or null',
+      },
     },
     status: {
       type: String,

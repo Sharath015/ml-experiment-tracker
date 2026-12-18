@@ -7,12 +7,12 @@ const Experiment = require('../models/Experiment');
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
- * @desc    Get all experiments with optional status filter and text search
+ * @desc    Get all experiments with optional status filter, text search, and sort
  * @route   GET /api/experiments
  */
 const getExperiments = async (req, res, next) => {
   try {
-    const { status, search } = req.query;
+    const { status, search, sort } = req.query;
     const query = {};
 
     // Filter by status if provided and not set to "All"
@@ -30,8 +30,14 @@ const getExperiments = async (req, res, next) => {
       ];
     }
 
-    // Return newest experiments first
-    const experiments = await Experiment.find(query).sort({ createdAt: -1 });
+    // Sort by the requested field, defaulting to newest first
+    const SORT_OPTIONS = {
+      newest: { createdAt: -1 },
+      accuracy_desc: { accuracy: -1 },
+      f1_desc: { f1Score: -1 },
+    };
+    const sortOption = SORT_OPTIONS[sort] || SORT_OPTIONS.newest;
+    const experiments = await Experiment.find(query).sort(sortOption);
     res.json(experiments);
   } catch (error) {
     next(error);
